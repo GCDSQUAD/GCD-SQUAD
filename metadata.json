@@ -1,0 +1,5 @@
+{
+  "name": "Copy of GCDSQUAD AI",
+  "description": "An AI-powered application to generate and edit images from text prompts. Users can upload an optional base image, select an orientation, and provide a prompt to create new visual content.",
+  "requestFramePermissions": []
+}

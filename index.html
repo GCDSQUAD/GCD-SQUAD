@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCDSQUAD AI</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1e293b" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<style>
+  body {
+    background-color: #0a0c1c;
+  }
+  .main-bg {
+    background-color: #0a0c1c; /* Dark navy blue base */
+    background-image:
+      /* Subtle grid pattern for a tech feel */
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      /* Top-left purple glow for silhouette effect */
+      radial-gradient(ellipse 60% 60% at 10% 10%, rgba(139, 92, 246, 0.15), transparent),
+      /* Bottom-right pink glow for silhouette effect */
+      radial-gradient(ellipse 60% 60% at 90% 90%, rgba(236, 72, 153, 0.15), transparent);
+    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+    background-position: -1px -1px, -1px -1px, 0 0, 0 0;
+    background-attachment: fixed;
+  }
+
+  @keyframes pan-background {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to { background-position: -100px -100px, 0 0, 0 0; } /* Pan the first background (doodle) */
+  }
+
+  .login-doodle-bg {
+    background-color: #0a0c1c; /* Dark navy blue base */
+    background-image:
+      /* The new doodle pattern */
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3e%3cg fill='none' stroke='rgba(199, 210, 254, 0.1)' stroke-width='1'%3e%3cpath d='M0 10 h20 v20 h20' /%3e%3cpath d='M100 90 h-20 v-20 h-20' /%3e%3cpath d='M50 0 v20 h20 v20' /%3e%3cpath d='M50 100 v-20 h-20 v-20' /%3e%3ccircle cx='80' cy='20' r='2' /%3e%3ccircle cx='20' cy='80' r='2' /%3e%3cpath d='M49 50 h2 M50 49 v2' /%3e%3cpath d='M90 50 h-5 M5 50 h5' /%3e%3c/g%3e%3c/svg%3e"),
+      /* Keep the glows for atmosphere */
+      radial-gradient(ellipse 60% 60% at 10% 10%, rgba(139, 92, 246, 0.15), transparent),
+      radial-gradient(ellipse 60% 60% at 90% 90%, rgba(236, 72, 153, 0.15), transparent);
+    background-size: 100px 100px, 100% 100%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0;
+    background-attachment: fixed;
+    animation: pan-background 40s linear infinite;
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+  }
+  .shake-error {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  }
+
+  /* --- Image Showcase Animation --- */
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .showcase-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .showcase-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 60s linear infinite;
+  }
+
+  .showcase-image {
+    height: 180px; /* Control height of the showcase reel */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 8px; /* Spacing between images */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+  }
+
+  /* Accessibility: Pause animation if user prefers reduced motion */
+  @media (prefers-reduced-motion) {
+    .showcase-track {
+      animation-play-state: paused;
+    }
+    .login-doodle-bg {
+        animation: none;
+    }
+  }
+
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
